@@ -7,8 +7,9 @@ import { db } from '../firebaseConfig';
 export default function RSVP() {
   const [formData, setFormData] = useState({
     asistencia: 'si',
-    adultos: '1', 
-    ninos: '0',   
+    adultos: '0',
+    juveniles: '0',
+    ninos: '0',
     dieta: 'ninguna',
     comentarios: ''
   });
@@ -166,13 +167,21 @@ export default function RSVP() {
               <div className="form-group half">
                 <label>Adultos *</label>
                 <select name="adultos" value={formData.adultos} onChange={handleChange} required>
-                  {[1,2,3,4,5,6,7,8,9,10].map((num) => (
+                  {[0,1,2,3,4,5,6,7,8,9,10].map((num) => (
                     <option key={num} value={num}>{num}</option>
                   ))}
                 </select>
               </div>
               <div className="form-group half">
-                <label>Niños (menores de 12)</label>
+                <label>Juveniles (8 a 17 años)</label>
+                <select name="juveniles" value={formData.juveniles} onChange={handleChange}>
+                  {[0,1,2,3,4,5,6,7,8,9,10].map((num) => (
+                    <option key={num} value={num}>{num}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group half">
+                <label>Niños (menores de 8)</label>
                 <select name="ninos" value={formData.ninos} onChange={handleChange}>
                   {[0,1,2,3,4,5,6,7,8,9,10].map((num) => (
                     <option key={num} value={num}>{num}</option>
